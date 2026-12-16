@@ -61,6 +61,19 @@ To run the unit tests:
 mvn test
 ```
 
+## Local concurrency benchmark
+
+A Python driver sent simultaneous ₹1 transfers with unique idempotency keys to a single funded account pair per run on a Windows machine running Spring Boot and MySQL via Docker Compose. Sharing one account pair creates contention on the same database rows.
+
+| Concurrent requests | HTTP 201 | Successful transfers/s | p95 (successful requests) |
+| ---: | ---: | ---: | ---: |
+| 150 | 150 | 53.5 | 2,707 ms |
+| 150 | 150 | 56.1 | 2,587 ms |
+| 150 | 150 | 70.6 | 2,030 ms |
+| 170 | 163 | 10.8 | 2,346 ms |
+
+Across the three 150-request bursts, **450 of 450** requests returned HTTP 201. The 170-request run had seven client-side network errors or timeouts; those outcomes do not establish whether the transfers committed. Throughput is the number of successful responses divided by the elapsed burst time. These are local burst measurements, not sustained throughput, production traffic, or a maximum capacity claim. This test did not independently reconcile post-run balances or ledger entries.
+
 ## API examples
 
 ### Create two accounts
