@@ -2,6 +2,25 @@
 
 LedgerGuard is a Spring Boot REST API for account balances and a transaction ledger. It demonstrates transactional money movement, request validation, deterministic row locking, and idempotent writes.
 
+## Try the Transfer Lab
+
+The TypeScript frontend demonstrates an exact retry without a double debit.
+
+1. Start the existing stack with `docker compose up --build`.
+2. Open [Transfer Lab in local API mode](http://localhost:8080/?mode=api) and select **Set up demo accounts**. This creates two fictional INR accounts in your local demo database and deposits ₹1,000 into Asha’s account.
+3. Send ₹800 to Rohan. Asha should have ₹200 left and the ledger should show matching debit and credit references.
+4. Select **Retry exact request**. The same request key and body are sent again. The reference, balances, and number of ledger rows should stay unchanged.
+5. Enter ₹201 and use **Send transfer** to demonstrate insufficient funds and unchanged balances.
+
+[Browser simulation on localhost](http://localhost:8080/) works without API calls, uses a separate pair of in-memory accounts, and resets on refresh. The public demo, if hosted statically, uses only this simulated mode. It does not exercise Spring Boot, MySQL, database locks, or real payments. Use the local API mode to demonstrate the full stack. API mode is only enabled on local loopback addresses; do not expose the unauthenticated backend on the internet.
+
+The checked-in JavaScript ships with the Spring Boot app; Docker does not need Node. To change the frontend, edit `frontend/app.ts` and rebuild the browser JavaScript:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+```
+
 ## Features
 
 - Create accounts with a three-letter currency code.
@@ -16,7 +35,7 @@ LedgerGuard is a Spring Boot REST API for account balances and a transaction led
 
 ## Stack
 
-Java 17, Spring Boot 3.5.16, Spring Data JPA, MySQL 8.4, Flyway, Maven, JUnit 5, Mockito.
+TypeScript, HTML, CSS, Java 17, Spring Boot 3.5.16, Spring Data JPA, MySQL 8.4, Flyway, Maven, JUnit 5, Mockito.
 
 ## Run locally
 
@@ -122,6 +141,8 @@ src/main/java/dev/ledgerguard/
   idempotency/   Idempotency persistence
   ledger/        Append-only ledger model and repository
   service/       Transactional business operations
+frontend/                          TypeScript source and build configuration
+src/main/resources/static/        Transfer Lab browser files
 src/main/resources/db/migration/  Flyway schema
 src/test/java/                    Unit tests
 ```
