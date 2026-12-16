@@ -4,6 +4,8 @@ LedgerGuard is a Spring Boot REST API for account balances and a transaction led
 
 ## Try the Transfer Lab
 
+**[Open the live browser demo](https://shivam-j1.github.io/LedgerGuard/)** (simulated data, no backend required).
+
 The TypeScript frontend demonstrates an exact retry without a double debit.
 
 1. Start the existing stack with `docker compose up --build`.
