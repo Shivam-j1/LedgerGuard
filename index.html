@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerGuard · Transfer Lab</title><link rel="stylesheet" href="./app.css"><script type="module" src="./app.js"></script></head>
+<body>
+<header><div class="shell mast"><a class="brand" href="./"><span class="mark" aria-hidden="true">LG</span> LedgerGuard</a><a href="https://github.com/Shivam-j1/LedgerGuard">GitHub ↗</a></div></header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">TRANSACTION INTEGRITY / INTERACTIVE DEMO</p>
+    <h1 id="title">Transfer Lab</h1>
+    <p>Move ₹800 between two demo accounts, then retry the same request. Watch the balances and ledger stay unchanged on replay.</p>
+    <div class="mode"><span id="mode"></span><span id="modeDetail"></span></div>
+  </section>
+  <div class="grid">
+    <section class="panel" aria-labelledby="accountsTitle">
+      <h2 id="accountsTitle">01 · Accounts</h2>
+      <div id="accounts" class="accounts"></div>
+      <button id="seed" type="button" hidden>Set up demo accounts</button>
+    </section>
+    <section class="panel" aria-labelledby="transferTitle">
+      <h2 id="transferTitle">02 · Transfer</h2>
+      <p class="muted">Asha → Rohan</p>
+      <form id="transfer"><label for="amount">Amount (INR)</label><div class="controls">
+        <input id="amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" value="800" required>
+        <button id="send" type="submit">Send transfer</button></div>
+      </form>
+      <button id="retry" class="secondary" type="button" disabled>Retry exact request</button>
+      <p class="key">Request key <code id="key">—</code></p>
+    </section>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section class="panel" aria-labelledby="ledgerTitle">
+    <h2 id="ledgerTitle">03 · Ledger</h2>
+    <p class="muted">A transfer produces two rows with the same reference. An exact replay adds none.</p>
+    <div class="scroll"><table><thead><tr><th>Account</th><th>Entry</th><th>Amount</th><th>Balance after</th><th>Reference</th></tr></thead><tbody id="entries"></tbody></table></div>
+  </section>
+  <footer><p>Fictional balances only. No real money moves.</p><a href="https://github.com/Shivam-j1/LedgerGuard#readme">Run with Spring Boot + MySQL ↗</a></footer>
+</main></body></html>
